@@ -1,20 +1,20 @@
-# Installation, configuration and updating
+# Установка, настройка и обновление
 
-**Please understand, that entering commands into the console takes a certain amount of knowledge and is your own responsibility.**
+**Внимание! Ввод команд в консоль требует определенных знаний и является вашей личной ответственностью.**
 
-If you are installing the bot for the first time, there are multiple things you have to do:
+Если вы устанавливаете телеграмм бота в первый раз, то вам необходимо выполнить следующие шаги:
 
-## Step 1: Create a telegram bot
+## Шаг 1: Создайте телеграмм бота
 
-This is done by talking to [BotFather](https://telegram.me/botfather) on telegram. Name the bot, give it a username. You will get a token to control the bot.
+Для этого необходимо написать [BotFather](https://telegram.me/botfather) в телеграмме. Назовите своего бота и дайте ему имя пользователя. После этого выполучите токен для управления своим телеграмм ботом.
 
-## Step 2: Install the bot
+## Шаг 2: Установите телеграмм бота на свой принтер
 
-**We recommend installing the bot with [KIAUH](https://github.com/th33xitus/KIAUH), and updating it via moonraker or via KIAUH.**  
-**Moonraker [history] component must be configured.**
+**Мы рекомендуем устанавливать бота с помощью [KIAUH](https://github.com/th33xitus/KIAUH), и обновить его с помощью moonraker или KIAUH.**  
+**Компонент Moonraker [history] должен быть настроен.**
 
-You may of course still install the bot manually:
-Simply clone the distro:
+Но при необходимости вы также можете установить телеграмм бота вручную:
+Просто клонируйте дистрибутив:
 
 ```bash
 cd ~
@@ -22,39 +22,39 @@ git clone https://github.com/Konstant-3d/moonraker-telegram-bot.git
 cd moonraker-telegram-bot
 ```
 
-After cloning is done, run the install script:
+После завершения клонирования запустите установочный скрипт:
 
 ```bash
 ./scripts/install.sh
 ```
 
-The script will ask for config file location. We recommend to place it in the same catalog, where the klipper config files are located for ease of access and backup.
-The bot will create a base minimal config named `telegram.conf`.  
+Скрипт запросит местоположение конфигурационного файла. Мы рекомендуем поместить его в тот же каталог, где находятся конфигурационные файлы klipper, для удобства доступа и резервного копирования.
+Телеграмм бот сам создаст базовую минимальную конфигурацию с названием `telegram.conf`.  
 
-## Step 3: Connect the telegram bot with your bot installation
+## Шаг 3: Выполните подключение телеграмм бота
 
-Copy the token from **step 1** and paste it in the `telegram.conf` in the `[bot]` section.  
-Restart the bot with `sudo systemctl restart moonraker-telegram-bot`.
-Open the chat window with your bot in telegram, and write anything to it. The bot will respond, that you are not authorized, and provide you with your chat id.  
-Copy this id to the `telegram.conf` in the `[bot]` section.  
-Restart the bot with `sudo systemctl restart moonraker-telegram-bot`.  
+Скопируйте токен из **шаг 1** и вставьте его в файл конфигурации `telegram.conf` в разделе `[bot]`.  
+Перезапустите телеграмм бота командой `sudo systemctl restart moonraker-telegram-bot`.
+Откройте окно чата с вашим телеграмм ботом в telegram и напишите в нем что угодно. Бот ответит, что вы не авторизованы и пришлет вам ваш идентификатор чата.  
+Скопируйте этот идентификатор и вставьте его в файл конфигурации `telegram.conf` в раздел `[bot]`.  
+Перезапустите телеграмм бота командой `sudo systemctl restart moonraker-telegram-bot`.  
 
-You should get a response from the bot in chat, and base functionality should be accessible.
-If you are not getting any meaningful responses from the bot, or no response at all, you propably have made mistakes while installing it and have a corrupted installation, or the bot is not able to reach telegram servers.
-Try checking the logs in (default would be `~/printer_data/logs`) or do a clean reinstall.
+После всех проделанных шагов вы должны получить ответ от телеграмм бота в чате. На данном этапе уже будет доступен базовый функционал телеграмм бота.
+Если вы не получили от телеграмм бота никаких сообщений, то вероятно вы допустили ошибку при его установке или телеграмм бот не может связаться с серверами телеграмм.
+Попробуйе проверить журналы логов (По умолчанию используется `~/printer_data/logs`) или выполните переустановку телеграмм бота.
 
-**After step 3 the bot should be running properly and respond to commands, as well as present you with buttons. You can restart the bot directly with /bot_restart after this for any config changes.**
+**После шага 3 телеграмм бот должен работать нормально и реагировать на команды, а также отображать кнопки управления. После этого вы можете перезапустить телеграмм бота напрямую с помощью команды /bot_restart для внесения любых изменений в конфигурацию.**
 
-### Step 4: Add [respond] section to your klipper
+### Шаг 4: Добавьте раздел [respond] в свой klipper
 
-Most of the features like sending notifications, or generating keyboards require the [[respond]](https://github.com/Klipper3d/klipper/blob/master/docs/Config_Reference.md#respond) section to work.
-Simply add `[respond]` anywhere in your configuration.
+Для работы большинства функций телеграмм бота, таких как отправка уведомлений или создание клавиатуры управления, требуется раздел [[respond]](https://github.com/Klipper3d/klipper/blob/master/docs/Config_Reference.md#respond).
+Просто добавьте `[respond]` в ваш файл конфигурации `telegram.conf` в любом удобном для вас месте.
 
-### Step 5: Add the bot to the moonraker update manager
+### Шаг 5: Добавьте телеграмм бота в менеджер обновлений moonraker
 
-Mainsail and Fluidd both support checking for updates as well as updating installed klipper components. If you regularly update klipper and moonraker, you should keep the bot updated as well.
+Как Mainsail, так и Fluids поддерживают проверку обновлений, а также обновление установленных компонентов klipper. Если вы регулярно обновляете klipper и moonraker, вам также следует обновлять бота.
 
-Paste this to the moonraker config and restart moonraker.
+Вставьте это в конфигурацию moonraker и перезапустите moonraker.
 
 ```text
 [update_manager client moonraker-telegram-bot]
@@ -66,13 +66,13 @@ requirements: scripts/requirements.txt
 install_script: scripts/install.sh
 ```
 
-If you need more information on the process, you can check it out in detail on [moonraker update manager page](https://moonraker.readthedocs.io/en/latest/configuration/#update_manager).
+Если вам нужна дополнительная информация о процессе обновления, вы можете подробно ознакомиться с ней на [moonraker update manager page](https://moonraker.readthedocs.io/en/latest/configuration/#update_manager).
 
-### Step 6 (optional): Include the macro to store lapse variables
+### Шаг 6 (необязательный): Включите макрос для сохранения временных переменных
 
-If you intend on using the timelapse module to make timelapse videos, you should add a macro to store finished lapse parameters.
+Если вы собираетесь использовать модуль timelapse для создания видеороликов, то вам следует добавить макрос для сохранения готовых параметров съемки.
 
-Simply paste this little macro to any place in your klipper configuration:
+Просто вставьте этот небольшой макрос в любое место вашей конфигурации klipper:
 
 ```jinja2
 [gcode_macro _bot_data]
@@ -83,12 +83,12 @@ gcode:
     M118 Setting bot lapse variables
 ```
 
-You can then if you need later on access video parameters after its built and done with klipper macros. This might be useful for different automatisations.
+Затем, если вам понадобится, вы сможете получить доступ к параметрам видео после того, как оно будет создано с помощью макросов klipper. Это может быть полезно для различных автоматизаций.
 
-### Step 7: Additional features
+### Шаг 7: Дополнительные функции
 
-To enable the more advanced functions, you should check out the [[sample config|Sample config]] as well as [[interacting with klipper|Interacting with klipper]] pages. It contains a description of all currently functions available in the latest version of the bot, and how to use them.
+Чтобы использовать более продвинутые функции, вам следует ознакомиться с [[sample config|Sample config]] и с [[interacting with klipper|Interacting with klipper]]. Они содержат описания всех функций, доступных на данный момент времени в последней версии телеграмм бота, и способов их настройки и использования.
 
-Another good place to get information is [[ideas for macros|Ideas for macros]] page. We have a small collection of useful macros to use with the bot there.
+Также рекомендуем к посещению [[ideas for macros|Ideas for macros]]. Тут у нас есть небольшая подборка полезных макросов для работы с телеграмм ботом.
 
-If you have suggestions on usage scenarios, don't hesitate to drop us an issue with your usage example, we would love to see it and describe it in the documentation.
+Если у вас есть предложения по сценариям использования, не стесняйтесь сообщать нам о проблеме с вашим примером использования, мы будем рады увидеть ее и описать в документаци.
